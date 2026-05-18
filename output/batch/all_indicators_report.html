@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>病案首页指标口径差异台账</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .header .subtitle {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+        }
+
+        .stats-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stat-card .label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .stat-card.major { border-left: 4px solid #ef4444; }
+        .stat-card.major .number { color: #ef4444; }
+
+        .stat-card.general { border-left: 4px solid #f59e0b; }
+        .stat-card.general .number { color: #f59e0b; }
+
+        .stat-card.minor { border-left: 4px solid #22c55e; }
+        .stat-card.minor .number { color: #22c55e; }
+
+        .stat-card.total { border-left: 4px solid #6366f1; }
+        .stat-card.total .number { color: #6366f1; }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .indicator-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .indicator-item {
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .indicator-item:hover {
+            background: #f8fafc;
+        }
+
+        .indicator-item.active {
+            border-color: #6366f1;
+            background: #eef2ff;
+        }
+
+        .indicator-item.major { border-left: 4px solid #ef4444; }
+        .indicator-item.general { border-left: 4px solid #f59e0b; }
+        .indicator-item.minor { border-left: 4px solid #22c55e; }
+
+        .indicator-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+
+        .indicator-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .indicator-badge.major { background: #fef2f2; color: #ef4444; }
+        .indicator-badge.general { background: #fffbeb; color: #f59e0b; }
+        .indicator-badge.minor { background: #f0fdf4; color: #22c55e; }
+
+        .indicator-summary {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        .detail-panel {
+            display: none;
+        }
+
+        .detail-panel.active {
+            display: block;
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .detail-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .detail-close {
+            background: #f1f5f9;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #64748b;
+            transition: all 0.2s ease;
+        }
+
+        .detail-close:hover {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .diff-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .diff-table th {
+            background: #f8fafc;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #475569;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .diff-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: top;
+        }
+
+        .diff-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .diff-table .field-name {
+            font-weight: 500;
+            color: #1a1a2e;
+        }
+
+        .diff-table .insurance-value {
+            color: #0891b2;
+            font-family: "SF Mono", Monaco, monospace;
+        }
+
+        .diff-table .record-value {
+            color: #7c3aed;
+            font-family: "SF Mono", Monaco, monospace;
+        }
+
+        .diff-table .diff-level {
+            text-align: center;
+        }
+
+        .diff-table .diff-level span {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .diff-table .diff-level span.major { background: #fef2f2; color: #ef4444; }
+        .diff-table .diff-level span.general { background: #fffbeb; color: #f59e0b; }
+        .diff-table .diff-level span.minor { background: #f0fdf4; color: #22c55e; }
+
+        #radarChart {
+            width: 100%;
+            height: 400px;
+        }
+
+        .caliber-section {
+            margin-bottom: 20px;
+        }
+
+        .caliber-section h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        .caliber-section.insurance h4 {
+            background: #ecfeff;
+            color: #0891b2;
+        }
+
+        .caliber-section.record h4 {
+            background: #f5f3ff;
+            color: #7c3aed;
+        }
+
+        .caliber-content {
+            padding: 12px;
+            background: #fafafa;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .caliber-content dl {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 8px;
+        }
+
+        .caliber-content dt {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .caliber-content dd {
+            color: #1a1a2e;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #94a3b8;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+        }
+
+        /* 导出按钮 */
+        .export-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .export-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .export-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* 多指标对比视图 */
+        .matrix-section {
+            margin-top: 24px;
+        }
+
+        .matrix-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .matrix-controls label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .matrix-controls label:hover {
+            background: #e2e8f0;
+        }
+
+        .matrix-controls input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .comparison-matrix {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            font-size: 13px;
+        }
+
+        .comparison-matrix th {
+            background: #f8fafc;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 600;
+            color: #475569;
+            border-bottom: 2px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+        }
+
+        .comparison-matrix td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        .comparison-matrix tr:hover td {
+            background: #fafafa;
+        }
+
+        .comparison-matrix .field-cell {
+            font-weight: 500;
+            color: #1a1a2e;
+            background: #fafafa;
+        }
+
+        .comparison-matrix .insurance-cell {
+            color: #0891b2;
+            font-family: "SF Mono", Monaco, monospace;
+        }
+
+        .comparison-matrix .record-cell {
+            color: #7c3aed;
+            font-family: "SF Mono", Monaco, monospace;
+        }
+
+        .comparison-matrix .level-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            text-align: center;
+            min-width: 60px;
+        }
+
+        .comparison-matrix .level-badge.major {
+            background: #fef2f2;
+            color: #ef4444;
+        }
+
+        .comparison-matrix .level-badge.general {
+            background: #fffbeb;
+            color: #f59e0b;
+        }
+
+        .comparison-matrix .level-badge.minor {
+            background: #f0fdf4;
+            color: #22c55e;
+        }
+
+        .matrix-legend {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .matrix-legend span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .matrix-legend .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .matrix-legend .dot.insurance { background: #0891b2; }
+        .matrix-legend .dot.record { background: #7c3aed; }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* 动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .stats-panel .stat-card:nth-child(1) { animation-delay: 0.05s; }
+        .stats-panel .stat-card:nth-child(2) { animation-delay: 0.1s; }
+        .stats-panel .stat-card:nth-child(3) { animation-delay: 0.15s; }
+        .stats-panel .stat-card:nth-child(4) { animation-delay: 0.2s; }
+
+        .matrix-section .card {
+            animation-delay: 0.25s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>🏥 病案首页指标口径差异台账</h1>
+            <div class="subtitle">医保 vs 病案指标口径差异对照分析 | 生成时间: 2026-05-18 08:17:51</div>
+        </div>
+
+        <!-- 统计面板 -->
+        <div class="stats-panel">
+            <div class="stat-card total">
+                <div class="number">6</div>
+                <div class="label">指标总数</div>
+            </div>
+            <div class="stat-card major">
+                <div class="number">4</div>
+                <div class="label">重大差异 (67%)</div>
+            </div>
+            <div class="stat-card general">
+                <div class="number">2</div>
+                <div class="label">一般差异 (33%)</div>
+            </div>
+            <div class="stat-card minor">
+                <div class="number">0</div>
+                <div class="label">轻微差异 (0%)</div>
+            </div>
+        </div>
+
+        <!-- 内容区 -->
+        <div class="content-grid">
+            <!-- 左侧：指标列表 -->
+            <div class="card">
+                <div class="card-title">📋 指标列表</div>
+                <div class="indicator-list" id="indicatorList">
+                    <div class="indicator-item 重大差异"
+                         data-indicator="平均住院日"
+                         onclick="showDetail('平均住院日')">
+                        <div class="indicator-name">平均住院日</div>
+                        <div>
+                            <span class="indicator-badge 重大差异">
+✓ 轻微差异                            </span>
+                        </div>
+                        <div class="indicator-summary">平均住院日: 重大差异(2项)，共2个差异点</div>
+                    </div>
+                    <div class="indicator-item 重大差异"
+                         data-indicator="手术占比"
+                         onclick="showDetail('手术占比')">
+                        <div class="indicator-name">手术占比</div>
+                        <div>
+                            <span class="indicator-badge 重大差异">
+✓ 轻微差异                            </span>
+                        </div>
+                        <div class="indicator-summary">手术占比: 重大差异(1项)、一般差异(1项)，共2个差异点</div>
+                    </div>
+                    <div class="indicator-item 重大差异"
+                         data-indicator="抗菌药物使用率"
+                         onclick="showDetail('抗菌药物使用率')">
+                        <div class="indicator-name">抗菌药物使用率</div>
+                        <div>
+                            <span class="indicator-badge 重大差异">
+✓ 轻微差异                            </span>
+                        </div>
+                        <div class="indicator-summary">抗菌药物使用率: 重大差异(1项)、一般差异(1项)，共2个差异点</div>
+                    </div>
+                    <div class="indicator-item 一般差异"
+                         data-indicator="DRG入组率"
+                         onclick="showDetail('DRG入组率')">
+                        <div class="indicator-name">DRG入组率</div>
+                        <div>
+                            <span class="indicator-badge 一般差异">
+✓ 轻微差异                            </span>
+                        </div>
+                        <div class="indicator-summary">DRG入组率: 一般差异(2项)，共2个差异点</div>
+                    </div>
+                    <div class="indicator-item 重大差异"
+                         data-indicator="次均费用"
+                         onclick="showDetail('次均费用')">
+                        <div class="indicator-name">次均费用</div>
+                        <div>
+                            <span class="indicator-badge 重大差异">
+✓ 轻微差异                            </span>
+                        </div>
+                        <div class="indicator-summary">次均费用: 重大差异(1项)、一般差异(1项)，共2个差异点</div>
+                    </div>
+                    <div class="indicator-item 一般差异"
+                         data-indicator="床位使用率"
+                         onclick="showDetail('床位使用率')">
+                        <div class="indicator-name">床位使用率</div>
+                        <div>
+                            <span class="indicator-badge 一般差异">
+✓ 轻微差异                            </span>
+                        </div>
+                        <div class="indicator-summary">床位使用率: 一般差异(2项)，共2个差异点</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：详情/图表 -->
+            <div class="card">
+                <div class="card-title">📊 差异可视化</div>
+                <div id="detailPanel">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 3v18h18"/>
+                            <path d="m19 9-5 5-4-4-3 3"/>
+                        </svg>
+                        <p>点击左侧指标查看详情</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 雷达图总览 -->
+        <div class="card">
+            <div class="card-title">🎯 口径差异雷达图</div>
+            <div id="radarChart"></div>
+        </div>
+
+        <!-- 差异热力图 -->
+        <div class="card">
+            <div class="card-title">🔥 差异热力图</div>
+            <div id="heatmapChart"></div>
+        </div>
+
+        <!-- 多指标对比矩阵 -->
+        <div class="card matrix-section">
+            <div class="card-title">📐 多指标对比视图</div>
+            <div id="matrixControls" class="matrix-controls"></div>
+            <div id="comparisonMatrix"></div>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer">
+            病案首页指标口径差异台账 | 数据仅供参考，以官方口径为准
+        </div>
+    </div>
+
+    <!-- 导出按钮 -->
+    <button class="export-btn" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+        </svg>
+        导出PDF
+    </button>
+
+    <script>
+        // 指标数据
+        const indicatorsData = [{"name": "平均住院日", "insurance_def": {"description": "医保统计平均住院日从入院当日起算（含入院当天）", "calculation_method": "出院患者占用总床日数 / 出院患者人数", "data_source": "医保结算数据", "time_range": "自然月/自然年", "inclusion_criteria": ["所有医保出院患者", "计入门诊手术当天"], "exclusion_criteria": ["体检挂床患者", "中途结算患者"]}, "record_def": {"description": "病案统计平均住院日从入院次日起算（不含入院当天）", "calculation_method": "(出院患者占用总床日数 - 入院当天) / 出院患者人数", "data_source": "病案首页数据", "time_range": "自然月/自然年", "inclusion_criteria": ["所有出院患者", "不含入院当天"], "exclusion_criteria": ["死亡患者", "转院患者"]}, "field_diffs": [{"field": "计算起点", "insurance_value": "入院当日（含）", "record_value": "入院次日（不含）", "description": "医保含入院当天，病案不含", "diff_level": "重大差异"}, {"field": "统计人群", "insurance_value": "医保出院患者", "record_value": "全部出院患者", "description": "医保仅统计医保患者，病案统计全部", "diff_level": "重大差异"}], "overall_level": "重大差异", "summary": "平均住院日: 重大差异(2项)，共2个差异点", "insurance_score": 41, "record_score": 29}, {"name": "手术占比", "insurance_def": {"description": "医保统计手术占比包含操作类手术（含介入治疗、内镜操作等）", "calculation_method": "手术患者数量 / 出院患者总人数", "data_source": "医保结算清单", "time_range": "自然月", "inclusion_criteria": ["手术编码在医保手术目录内", "包含介入操作（如支架植入、血管栓塞）", "包含内镜手术（如胃镜、肠镜治疗）"], "exclusion_criteria": ["单纯检查性操作（如穿刺活检）", "门诊手术"]}, "record_def": {"description": "病案统计手术占比仅含有创手术（手术分级3级以上）", "calculation_method": "手术患者数量（病案首页手术操作） / 出院患者总人数", "data_source": "病案首页手术操作表", "time_range": "自然月", "inclusion_criteria": ["手术分级3级及以上", "有创操作", "进入手术室"], "exclusion_criteria": ["介入操作（归入操作类）", "内镜检查（仅诊断目的）", "门诊手术"]}, "field_diffs": [{"field": "手术定义范围", "insurance_value": "含介入、内镜治疗操作", "record_value": "仅3级以上有创手术", "description": "医保口径更宽，病案口径更严", "diff_level": "一般差异"}, {"field": "操作分类标准", "insurance_value": "按医保手术目录分类", "record_value": "按手术分级标准（3级起）", "description": "分类体系不同，导致统计结果差异", "diff_level": "重大差异"}], "overall_level": "重大差异", "summary": "手术占比: 重大差异(1项)、一般差异(1项)，共2个差异点", "insurance_score": 41, "record_score": 29}, {"name": "抗菌药物使用率", "insurance_def": {"description": "医保统计抗菌药物使用率按处方数计算", "calculation_method": "开具抗菌药物处方数 / 总处方数", "data_source": "医保处方明细", "time_range": "自然月", "inclusion_criteria": ["医保支付的抗菌药物处方", "含预防性使用", "含治疗性使用"], "exclusion_criteria": ["非医保目录内抗菌药物", "门急诊代开药品"]}, "record_def": {"description": "病案统计抗菌药物使用率按患者ID计算（住院患者）", "calculation_method": "使用抗菌药物的患者数 / 住院患者总人数", "data_source": "病案首页、医嘱系统", "time_range": "自然月", "inclusion_criteria": ["住院期间使用抗菌药物的患者", "含预防性使用", "含治疗性使用", "按患者ID去重"], "exclusion_criteria": ["门诊患者", "仅带药出院患者", "外购抗菌药物"]}, "field_diffs": [{"field": "统计单位", "insurance_value": "处方数（一张处方算一次）", "record_value": "患者ID（一个患者算一次）", "description": "一人多次用药按处方数会重复计算", "diff_level": "一般差异"}, {"field": "患者类型", "insurance_value": "含门诊处方统计", "record_value": "仅住院患者", "description": "医保含门急诊，病案仅住院", "diff_level": "重大差异"}], "overall_level": "重大差异", "summary": "抗菌药物使用率: 重大差异(1项)、一般差异(1项)，共2个差异点", "insurance_score": 41, "record_score": 29}, {"name": "DRG入组率", "insurance_def": {"description": "医保DRG入组率使用本地化DRG分组器版本（含本地调整）", "calculation_method": "成功入DRG组的病例数 / 总病例数", "data_source": "医保DRG结算系统", "time_range": "自然月", "inclusion_criteria": ["参与DRG结算的病例", "主要诊断明确", "有手术操作编码"], "exclusion_criteria": ["精神类病例", "康复类病例", "单病种付费病例"]}, "record_def": {"description": "病案DRG入组率使用国家版DRG分组器（CN-DRG）", "calculation_method": "国家版入组病例数 / 总病例数", "data_source": "病案首页数据、国家DRG平台", "time_range": "自然月", "inclusion_criteria": ["病案首页完整上传病例", "主要诊断和手术操作编码完整", "符合国家DRG上传标准"], "exclusion_criteria": ["数据质量不达标病例", "未上传国家DRG平台病例"]}, "field_diffs": [{"field": "分组器版本", "insurance_value": "本地化DRG分组器（含本省调整规则）", "record_value": "国家版CN-DRG分组器", "description": "分组逻辑和权重可能存在差异", "diff_level": "一般差异"}, {"field": "入组判断标准", "insurance_value": "本地系统判断能入组即入", "record_value": "需符合国家质控要求才入组", "description": "本地系统较宽松，国家平台有质控校验", "diff_level": "一般差异"}], "overall_level": "一般差异", "summary": "DRG入组率: 一般差异(2项)，共2个差异点", "insurance_score": 61, "record_score": 49}, {"name": "次均费用", "insurance_def": {"description": "医保次均费用包含自费项目（患者自付部分计入分母）", "calculation_method": "医保基金支付总额 / 基金支付病例数（含自费）", "data_source": "医保结算数据", "time_range": "自然月", "inclusion_criteria": ["所有医保结算病例", "含甲类、乙类、自费项目", "含患者自付部分"], "exclusion_criteria": ["工伤保险病例", "生育保险病例", "离休干部病例"]}, "record_def": {"description": "病案次均费用仅统计医保范围内费用（自费项目单列）", "calculation_method": "住院总费用 - 自费费用 / 出院患者数", "data_source": "病案首页住院费用明细", "time_range": "自然月", "inclusion_criteria": ["所有出院患者费用", "仅统计医保目录范围内", "自费项目单独列示"], "exclusion_criteria": ["完全自费患者", "非医保患者"]}, "field_diffs": [{"field": "费用口径", "insurance_value": "含自费项目，总费用参与计算", "record_value": "仅医保范围内费用，自费单列", "description": "医保统计总消费，病案统计医保内消费", "diff_level": "一般差异"}, {"field": "分母范围", "insurance_value": "基金支付病例（含自费部分）", "record_value": "仅医保患者（排除完全自费）", "description": "分母不同导致结果差异", "diff_level": "重大差异"}], "overall_level": "重大差异", "summary": "次均费用: 重大差异(1项)、一般差异(1项)，共2个差异点", "insurance_score": 41, "record_score": 29}, {"name": "床位使用率", "insurance_def": {"description": "医保床位使用率按实际占用床日统计（含挂床、空床）", "calculation_method": "实际占用总床日数 / 实际开放床日数 × 100%", "data_source": "医保定点机构服务行为数据", "time_range": "自然月", "inclusion_criteria": ["所有实际占用的床日（含挂床）", "当天占用即计入", "含离院当天"], "exclusion_criteria": ["医院临时加床（未申报）", "轮休床位"]}, "record_def": {"description": "病案床位使用率按出院人数统计（更关注实际出院周转）", "calculation_method": "出院患者人数 × 平均住院日 / 实际开放床日数 × 100%", "data_source": "病案首页", "time_range": "自然月", "inclusion_criteria": ["当月所有出院患者", "按平均住院日折算", "含死亡患者"], "exclusion_criteria": ["挂床患者（不计入出院）", "当天入院当天出院（不足24小时）"]}, "field_diffs": [{"field": "统计单位", "insurance_value": "床日（一天算一床日）", "record_value": "出院人数（按平均住院日折算）", "description": "前者按实际占用，后者按出院周转", "diff_level": "一般差异"}, {"field": "挂床处理", "insurance_value": "挂床计入占用床日", "record_value": "挂床不计入出院人数", "description": "挂床患者导致医保口径偏高", "diff_level": "一般差异"}], "overall_level": "一般差异", "summary": "床位使用率: 一般差异(2项)，共2个差异点", "insurance_score": 61, "record_score": 49}];
+
+        // 当前选中的指标
+        let currentIndicator = null;
+
+        // 显示指标详情
+        function showDetail(name) {
+            const indicator = indicatorsData.find(i => i.name === name);
+            if (!indicator) return;
+
+            currentIndicator = indicator;
+
+            // 更新列表高亮
+            document.querySelectorAll('.indicator-item').forEach(el => {
+                el.classList.remove('active');
+                if (el.dataset.indicator === name) {
+                    el.classList.add('active');
+                }
+            });
+
+            // 渲染详情
+            const panel = document.getElementById('detailPanel');
+            panel.innerHTML = `
+                <div class="detail-header">
+                    <div class="detail-title">${indicator.name}</div>
+                    <button class="detail-close" onclick="hideDetail()">关闭</button>
+                </div>
+
+                <div class="caliber-section insurance">
+                    <h4>🏛️ 医保口径定义</h4>
+                    <div class="caliber-content">
+                        <dl>
+                            ${Object.keys(indicator.insurance_def).map(key => `<dt>${key}</dt><dd>${indicator.insurance_def[key]}</dd>`).join('')}
+                        </dl>
+                    </div>
+                </div>
+
+                <div class="caliber-section record">
+                    <h4>📋 病案口径定义</h4>
+                    <div class="caliber-content">
+                        <dl>
+                            ${Object.keys(indicator.record_def).map(key => `<dt>${key}</dt><dd>${indicator.record_def[key]}</dd>`).join('')}
+                        </dl>
+                    </div>
+                </div>
+
+                <table class="diff-table">
+                    <thead>
+                        <tr>
+                            <th>差异字段</th>
+                            <th>医保值</th>
+                            <th>病案值</th>
+                            <th>等级</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${indicator.field_diffs.map(diff => `
+                            <tr>
+                                <td class="field-name">${diff.field}</td>
+                                <td class="insurance-value">${diff.insurance_value}</td>
+                                <td class="record-value">${diff.record_value}</td>
+                                <td class="diff-level">
+                                    <span class="${diff.diff_level}">
+                                        ${diff.diff_level === 'major' ? '⚠️ 重大' : diff.diff_level === 'general' ? '⚡ 一般' : '✓ 轻微'}
+                                    </span>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+
+                ${indicator.summary ? `<p style="color: #64748b; font-size: 14px; margin-top: 16px;"><strong>差异说明：</strong>${indicator.summary}</p>` : ''}
+            `;
+        }
+
+        // 隐藏详情
+        function hideDetail() {
+            currentIndicator = null;
+            document.querySelectorAll('.indicator-item').forEach(el => el.classList.remove('active'));
+            document.getElementById('detailPanel').innerHTML = `
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 3v18h18"/>
+                        <path d="m19 9-5 5-4-4-3 3"/>
+                    </svg>
+                    <p>点击左侧指标查看详情</p>
+                </div>
+            `;
+        }
+
+        // 渲染雷达图
+        function renderRadarChart() {
+            const chart = echarts.init(document.getElementById('radarChart'));
+
+            // 准备雷达图数据
+            const indicators = indicatorsData.map(i => i.name);
+            const insuranceData = indicatorsData.map(i => i.insurance_score || 50);
+            const recordData = indicatorsData.map(i => i.record_score || 50);
+
+            const option = {
+                tooltip: {
+                    trigger: 'item'
+                },
+                legend: {
+                    data: ['医保口径', '病案口径'],
+                    bottom: 10,
+                    textStyle: {
+                        color: '#64748b'
+                    }
+                },
+                radar: {
+                    indicator: indicators.map(name => ({
+                        name: name,
+                        max: 100
+                    })),
+                    shape: 'polygon',
+                    splitNumber: 4,
+                    axisName: {
+                        color: '#475569',
+                        fontSize: 12
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            color: '#e2e8f0'
+                        }
+                    },
+                    splitArea: {
+                        show: true,
+                        areaStyle: {
+                            color: ['#f8fafc', '#f1f5f9', '#e2e8f0', '#cbd5e1']
+                        }
+                    },
+                    axisLine: {
+                        lineStyle: {
+                            color: '#e2e8f0'
+                        }
+                    }
+                },
+                series: [
+                    {
+                        type: 'radar',
+                        data: [
+                            {
+                                value: insuranceData,
+                                name: '医保口径',
+                                symbol: 'circle',
+                                symbolSize: 6,
+                                lineStyle: {
+                                    color: '#0891b2',
+                                    width: 2
+                                },
+                                areaStyle: {
+                                    color: 'rgba(8, 145, 178, 0.2)'
+                                },
+                                itemStyle: {
+                                    color: '#0891b2'
+                                }
+                            },
+                            {
+                                value: recordData,
+                                name: '病案口径',
+                                symbol: 'circle',
+                                symbolSize: 6,
+                                lineStyle: {
+                                    color: '#7c3aed',
+                                    width: 2
+                                },
+                                areaStyle: {
+                                    color: 'rgba(124, 58, 237, 0.2)'
+                                },
+                                itemStyle: {
+                                    color: '#7c3aed'
+                                }
+                            }
+                        ]
+                    }
+                ]
+            };
+
+            chart.setOption(option);
+
+            // 响应式
+            window.addEventListener('resize', () => {
+                chart.resize();
+            });
+        }
+
+        // 矩阵对比视图相关变量
+        let selectedIndicators = new Set();
+
+        // 初始化矩阵选择
+        function initMatrixView() {
+            const matrixControls = document.getElementById('matrixControls');
+            if (!matrixControls) return;
+
+            // 全选按钮
+            const selectAllBtn = document.createElement('label');
+            selectAllBtn.innerHTML = '<input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll()"> 全选';
+            matrixControls.appendChild(selectAllBtn);
+
+            // 为每个指标创建选择器
+            indicatorsData.forEach(indicator => {
+                const label = document.createElement('label');
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.value = indicator.name;
+                checkbox.checked = false;
+                checkbox.onchange = () => updateMatrixView();
+
+                label.appendChild(checkbox);
+                label.appendChild(document.createTextNode(indicator.name));
+                matrixControls.appendChild(label);
+            });
+        }
+
+        // 全选/取消全选
+        function toggleSelectAll() {
+            const selectAll = document.getElementById('selectAllCheckbox').checked;
+            const checkboxes = document.querySelectorAll('#matrixControls input[type="checkbox"]:not(#selectAllCheckbox)');
+            checkboxes.forEach(cb => {
+                cb.checked = selectAll;
+            });
+            updateMatrixView();
+        }
+
+        // 更新矩阵视图
+        function updateMatrixView() {
+            const checkboxes = document.querySelectorAll('#matrixControls input[type="checkbox"]:not(#selectAllCheckbox)');
+            selectedIndicators.clear();
+
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    selectedIndicators.add(cb.value);
+                }
+            });
+
+            renderComparisonMatrix();
+        }
+
+        // 渲染对比矩阵
+        function renderComparisonMatrix() {
+            const matrixContainer = document.getElementById('comparisonMatrix');
+            if (!matrixContainer || selectedIndicators.size === 0) {
+                matrixContainer.innerHTML = '<p style="color: #94a3b8; text-align: center; padding: 40px;">请在左侧选择至少一个指标进行对比</p>';
+                return;
+            }
+
+            const selected = indicatorsData.filter(ind => selectedIndicators.has(ind.name));
+            if (selected.length === 0) return;
+
+            // 收集所有差异字段
+            const allFields = new Set();
+            selected.forEach(ind => {
+                if (ind.field_diffs) {
+                    ind.field_diffs.forEach(fd => allFields.add(fd.field));
+                }
+            });
+
+            // 构建矩阵HTML
+            let html = `
+                <table class="comparison-matrix">
+                    <thead>
+                        <tr>
+                            <th style="min-width: 120px;">指标/字段</th>
+                            <th style="min-width: 100px;">差异等级</th>
+                            ${selected.map(ind => `<th style="min-width: 200px; text-align: center;">${ind.name}</th>`).join('')}
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            // 每个字段一行
+            allFields.forEach(field => {
+                html += `<tr><td class="field-cell">${field}</td><td></td>`;
+
+                selected.forEach(indicator => {
+                    const fieldDiff = indicator.field_diffs ? indicator.field_diffs.find(fd => fd.field === field) : null;
+                    if (fieldDiff) {
+                        const levelClass = fieldDiff.diff_level || 'minor';
+                        const levelText = levelClass === 'major' ? '重大' : levelClass === 'general' ? '一般' : '轻微';
+                        html += `
+                            <td style="text-align: center;">
+                                <div class="level-badge ${levelClass}">${levelText}</div>
+                            </td>
+                        `;
+                    } else {
+                        html += '<td style="text-align: center; color: #94a3b8;">-</td>';
+                    }
+                });
+
+                html += '</tr>';
+            });
+
+            // 添加字段差异详情行
+            selected.forEach(indicator => {
+                html += `<tr><td colspan="3" style="background: #f8fafc; font-weight: 600;">${indicator.name}</td></tr>`;
+
+                if (indicator.field_diffs) {
+                    indicator.field_diffs.forEach(fd => {
+                        const levelClass = fd.diff_level || 'minor';
+                        const levelText = levelClass === 'major' ? '⚠️ 重大' : levelClass === 'general' ? '⚡ 一般' : '✓ 轻微';
+
+                        html += `
+                            <tr style="background: #fafafa;">
+                                <td class="field-cell" style="padding-left: 20px;">├ ${fd.field}</td>
+                                <td style="text-align: center;">
+                                    <span class="level-badge ${levelClass}">${levelText}</span>
+                                </td>
+                                <td class="insurance-cell">${fd.insurance_value || '-'}</td>
+                                <td class="record-cell">${fd.record_value || '-'}</td>
+                            </tr>
+                        `;
+                    });
+                }
+            });
+
+            html += '</tbody></table>';
+
+            // 添加图例
+            html += `
+                <div class="matrix-legend">
+                    <span><span class="dot insurance"></span> 医保口径</span>
+                    <span><span class="dot record"></span> 病案口径</span>
+                </div>
+            `;
+
+            matrixContainer.innerHTML = html;
+        }
+
+        // 渲染热力图
+        function renderHeatmapChart() {
+            const chart = echarts.init(document.getElementById('heatmapChart'));
+
+            // 构建热力图数据：指标名 x 维度 = 差异等级分数
+            const indicatorNames = indicatorsData.map(i => i.name);
+            const heatmapData = [];
+
+            indicatorNames.forEach((name, i) => {
+                const indicator = indicatorsData[i];
+                const level = indicator.overall_level || 'minor';
+                const levelScore = {'major': 3, 'general': 2, 'minor': 1}[level] || 1;
+                heatmapData.push([0, i, levelScore]);
+            });
+
+            const option = {
+                tooltip: {
+                    position: 'top',
+                    formatter: function(params) {
+                        const name = indicatorNames[params.value[1]];
+                        const level = params.value[2];
+                        const levelText = ['轻微', '一般', '重大'][level - 1];
+                        const levelColor = ['#22c55e', '#f59e0b', '#ef4444'][level - 1];
+                        return `<div style="font-weight: 600;">${name}</div><div style="color: ${levelColor};">差异等级: ${levelText}</div>`;
+                    }
+                },
+                grid: {
+                    left: '3%',
+                    right: '4%',
+                    bottom: '3%',
+                    top: '3%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'category',
+                    data: ['差异等级'],
+                    show: false
+                },
+                yAxis: {
+                    type: 'category',
+                    data: indicatorNames,
+                    splitArea: {'show': false}
+                },
+                visualMap: {
+                    min: 1,
+                    max: 3,
+                    calculable: true,
+                    orient: 'horizontal',
+                    left: 'center',
+                    bottom: '0%',
+                    inRange: {
+                        'color': ['#22c55e', '#f59e0b', '#ef4444']
+                    },
+                    text: ['重大差异', '轻微差异'],
+                    textStyle: {
+                        'color': '#64748b'
+                    },
+                    formatter: function(value) {
+                        return ['轻微', '一般', '重大'][value - 1];
+                    }
+                },
+                series: [{
+                    type: 'heatmap',
+                    data: heatmapData,
+                    label: {
+                        show: true,
+                        formatter: function(params) {
+                            return ['轻', '一', '重'][params.value[2] - 1];
+                        },
+                        fontSize: 12,
+                        fontWeight: 'bold'
+                    },
+                    emphasis: {
+                        itemStyle: {
+                            shadowBlur: 10,
+                            shadowColor: 'rgba(0, 0, 0, 0.5)'
+                        }
+                    },
+                    itemStyle: {
+                        borderRadius: 4,
+                        borderWidth: 2,
+                        borderColor: 'rgba(255,255,255,0.8)'
+                    }
+                }]
+            };
+
+            chart.setOption(option);
+
+            // 响应式
+            window.addEventListener('resize', () => {
+                chart.resize();
+            });
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            renderRadarChart();
+            renderHeatmapChart();
+            initMatrixView();
+        });
+    </script>
+</body>
+</html>

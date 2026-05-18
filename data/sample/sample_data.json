@@ -1,0 +1,24 @@
+{
+  "hospital_name": "示例医院",
+  "report_date": "2026-01-01",
+  "indicators": [
+    {
+      "name": "平均住院日",
+      "insurance_value": 8.5,
+      "medical_record_value": 9.2,
+      "unit": "天"
+    },
+    {
+      "name": "手术占比",
+      "insurance_value": 0.25,
+      "medical_record_value": 0.22,
+      "unit": "%"
+    },
+    {
+      "name": "抗菌药物使用率",
+      "insurance_value": 0.58,
+      "medical_record_value": 0.62,
+      "unit": "%"
+    }
+  ]
+}

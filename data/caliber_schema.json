@@ -1,0 +1,147 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Indicator Caliber Definition Schema",
+  "description": "Schema for defining caliber differences between medical insurance and medical record reporting",
+  "type": "object",
+  "required": ["name", "medical_insurance_definition", "medical_record_definition"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Indicator name (e.g., 平均住院日, 手术占比)"
+    },
+    "medical_insurance_definition": {
+      "type": "object",
+      "description": "Medical insurance (医保)口径定义",
+      "required": ["description"],
+      "properties": {
+        "description": {
+          "type": ["string", "null"],
+          "description": "口径说明"
+        },
+        "calculation_method": {
+          "type": ["string", "null"],
+          "description": "计算公式或方法"
+        },
+        "data_source": {
+          "type": ["string", "null"],
+          "description": "数据来源"
+        },
+        "time_range": {
+          "type": ["string", "null"],
+          "description": "统计时间范围"
+        },
+        "inclusion_criteria": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "纳入条件"
+        },
+        "exclusion_criteria": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "排除条件"
+        }
+      }
+    },
+    "medical_record_definition": {
+      "type": "object",
+      "description": "Medical record (病案)口径定义",
+      "required": ["description"],
+      "properties": {
+        "description": {
+          "type": ["string", "null"],
+          "description": "口径说明"
+        },
+        "calculation_method": {
+          "type": ["string", "null"],
+          "description": "计算公式或方法"
+        },
+        "data_source": {
+          "type": ["string", "null"],
+          "description": "数据来源"
+        },
+        "time_range": {
+          "type": ["string", "null"],
+          "description": "统计时间范围"
+        },
+        "inclusion_criteria": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "纳入条件"
+        },
+        "exclusion_criteria": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "排除条件"
+        }
+      }
+    },
+    "difference_points": {
+      "type": "array",
+      "description": "差异点列表",
+      "items": {
+        "type": "object",
+        "required": ["field", "insurance_value", "record_value", "description"],
+        "properties": {
+          "field": {
+            "type": ["string", "null"],
+            "description": "差异字段名"
+          },
+          "insurance_value": {
+            "type": ["string", "null"],
+            "description": "医保口径值/定义"
+          },
+          "record_value": {
+            "type": ["string", "null"],
+            "description": "病案口径值/定义"
+          },
+          "description": {
+            "type": ["string", "null"],
+            "description": "差异说明"
+          }
+        }
+      }
+    },
+    "formulas": {
+      "type": ["object", "null"],
+      "properties": {
+        "insurance_formula": {
+          "type": ["string", "null"],
+          "description": "医保计算公式"
+        },
+        "record_formula": {
+          "type": ["string", "null"],
+          "description": "病案计算公式"
+        }
+      }
+    },
+    "policy_reference": {
+      "type": ["string", "null"],
+      "description": "政策依据"
+    },
+    "version": {
+      "type": ["string", "null"],
+      "description": "口径版本号"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": ["string", "null"],
+          "description": "版本号"
+        },
+        "effective_date": {
+          "type": ["string", "null"],
+          "description": "生效日期"
+        },
+        "last_updated": {
+          "type": ["string", "null"],
+          "description": "最后更新时间"
+        },
+        "department": {
+          "type": ["string", "null"],
+          "description": "负责部门"
+        }
+      }
+    }
+  }
+}

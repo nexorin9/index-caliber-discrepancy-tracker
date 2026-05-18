@@ -1,0 +1,326 @@
+{
+  "indicators": [
+    {
+      "name": "平均住院日",
+      "medical_insurance_definition": {
+        "description": "医保统计平均住院日从入院当日起算（含入院当天）",
+        "calculation_method": "出院患者占用总床日数 / 出院患者人数",
+        "data_source": "医保结算数据",
+        "time_range": "自然月/自然年",
+        "inclusion_criteria": [
+          "所有医保出院患者",
+          "计入门诊手术当天"
+        ],
+        "exclusion_criteria": [
+          "体检挂床患者",
+          "中途结算患者"
+        ]
+      },
+      "medical_record_definition": {
+        "description": "病案统计平均住院日从入院次日起算（不含入院当天）",
+        "calculation_method": "(出院患者占用总床日数 - 入院当天) / 出院患者人数",
+        "data_source": "病案首页数据",
+        "time_range": "自然月/自然年",
+        "inclusion_criteria": [
+          "所有出院患者",
+          "不含入院当天"
+        ],
+        "exclusion_criteria": [
+          "死亡患者",
+          "转院患者"
+        ]
+      },
+      "difference_points": [
+        {
+          "field": "计算起点",
+          "insurance_value": "入院当日（含）",
+          "record_value": "入院次日（不含）",
+          "description": "医保含入院当天，病案不含"
+        },
+        {
+          "field": "统计人群",
+          "insurance_value": "医保出院患者",
+          "record_value": "全部出院患者",
+          "description": "医保仅统计医保患者，病案统计全部"
+        }
+      ],
+      "formulas": {
+        "insurance_formula": "出院患者占用总床日数 / 出院患者人数",
+        "record_formula": "(总床日数 - 入院天数) / 出院患者人数"
+      },
+      "policy_reference": "《医保定点医疗机构服务协议》、国家病案首页填报规范"
+    },
+    {
+      "name": "手术占比",
+      "medical_insurance_definition": {
+        "description": "医保统计手术占比包含操作类手术（含介入治疗、内镜操作等）",
+        "calculation_method": "手术患者数量 / 出院患者总人数",
+        "data_source": "医保结算清单",
+        "time_range": "自然月",
+        "inclusion_criteria": [
+          "手术编码在医保手术目录内",
+          "包含介入操作（如支架植入、血管栓塞）",
+          "包含内镜手术（如胃镜、肠镜治疗）"
+        ],
+        "exclusion_criteria": [
+          "单纯检查性操作（如穿刺活检）",
+          "门诊手术"
+        ]
+      },
+      "medical_record_definition": {
+        "description": "病案统计手术占比仅含有创手术（手术分级3级以上）",
+        "calculation_method": "手术患者数量（病案首页手术操作） / 出院患者总人数",
+        "data_source": "病案首页手术操作表",
+        "time_range": "自然月",
+        "inclusion_criteria": [
+          "手术分级3级及以上",
+          "有创操作",
+          "进入手术室"
+        ],
+        "exclusion_criteria": [
+          "介入操作（归入操作类）",
+          "内镜检查（仅诊断目的）",
+          "门诊手术"
+        ]
+      },
+      "difference_points": [
+        {
+          "field": "手术定义范围",
+          "insurance_value": "含介入、内镜治疗操作",
+          "record_value": "仅3级以上有创手术",
+          "description": "医保口径更宽，病案口径更严"
+        },
+        {
+          "field": "操作分类标准",
+          "insurance_value": "按医保手术目录分类",
+          "record_value": "按手术分级标准（3级起）",
+          "description": "分类体系不同，导致统计结果差异"
+        }
+      ],
+      "formulas": {
+        "insurance_formula": "手术患者数 / 出院患者总数（含介入+内镜治疗）",
+        "record_formula": "手术患者数 / 出院患者总数（仅3级以上有创）"
+      },
+      "policy_reference": "《国家手术操作分类与代码（ICD-9-CM-3）》、医保手术目录"
+    },
+    {
+      "name": "抗菌药物使用率",
+      "medical_insurance_definition": {
+        "description": "医保统计抗菌药物使用率按处方数计算",
+        "calculation_method": "开具抗菌药物处方数 / 总处方数",
+        "data_source": "医保处方明细",
+        "time_range": "自然月",
+        "inclusion_criteria": [
+          "医保支付的抗菌药物处方",
+          "含预防性使用",
+          "含治疗性使用"
+        ],
+        "exclusion_criteria": [
+          "非医保目录内抗菌药物",
+          "门急诊代开药品"
+        ]
+      },
+      "medical_record_definition": {
+        "description": "病案统计抗菌药物使用率按患者ID计算（住院患者）",
+        "calculation_method": "使用抗菌药物的患者数 / 住院患者总人数",
+        "data_source": "病案首页、医嘱系统",
+        "time_range": "自然月",
+        "inclusion_criteria": [
+          "住院期间使用抗菌药物的患者",
+          "含预防性使用",
+          "含治疗性使用",
+          "按患者ID去重"
+        ],
+        "exclusion_criteria": [
+          "门诊患者",
+          "仅带药出院患者",
+          "外购抗菌药物"
+        ]
+      },
+      "difference_points": [
+        {
+          "field": "统计单位",
+          "insurance_value": "处方数（一张处方算一次）",
+          "record_value": "患者ID（一个患者算一次）",
+          "description": "一人多次用药按处方数会重复计算"
+        },
+        {
+          "field": "患者类型",
+          "insurance_value": "含门诊处方统计",
+          "record_value": "仅住院患者",
+          "description": "医保含门急诊，病案仅住院"
+        }
+      ],
+      "formulas": {
+        "insurance_formula": "抗菌药物处方数 / 总处方数 × 100%",
+        "record_formula": "使用抗菌药物患者数 / 住院患者总数 × 100%"
+      },
+      "policy_reference": "《抗菌药物临床应用指导原则》、国家公立医院绩效考核要求"
+    },
+    {
+      "name": "DRG入组率",
+      "medical_insurance_definition": {
+        "description": "医保DRG入组率使用本地化DRG分组器版本（含本地调整）",
+        "calculation_method": "成功入DRG组的病例数 / 总病例数",
+        "data_source": "医保DRG结算系统",
+        "time_range": "自然月",
+        "inclusion_criteria": [
+          "参与DRG结算的病例",
+          "主要诊断明确",
+          "有手术操作编码"
+        ],
+        "exclusion_criteria": [
+          "精神类病例",
+          "康复类病例",
+          "单病种付费病例"
+        ]
+      },
+      "medical_record_definition": {
+        "description": "病案DRG入组率使用国家版DRG分组器（CN-DRG）",
+        "calculation_method": "国家版入组病例数 / 总病例数",
+        "data_source": "病案首页数据、国家DRG平台",
+        "time_range": "自然月",
+        "inclusion_criteria": [
+          "病案首页完整上传病例",
+          "主要诊断和手术操作编码完整",
+          "符合国家DRG上传标准"
+        ],
+        "exclusion_criteria": [
+          "数据质量不达标病例",
+          "未上传国家DRG平台病例"
+        ]
+      },
+      "difference_points": [
+        {
+          "field": "分组器版本",
+          "insurance_value": "本地化DRG分组器（含本省调整规则）",
+          "record_value": "国家版CN-DRG分组器",
+          "description": "分组逻辑和权重可能存在差异"
+        },
+        {
+          "field": "入组判断标准",
+          "insurance_value": "本地系统判断能入组即入",
+          "record_value": "需符合国家质控要求才入组",
+          "description": "本地系统较宽松，国家平台有质控校验"
+        }
+      ],
+      "formulas": {
+        "insurance_formula": "本地DRG入组病例数 / 总病例数 × 100%",
+        "record_formula": "国家DRG入组病例数 / 质控合格病例数 × 100%"
+      },
+      "policy_reference": "《国家医疗保障疾病诊断相关分组（CHS-DRG）》、本地DRG分组方案"
+    },
+    {
+      "name": "次均费用",
+      "medical_insurance_definition": {
+        "description": "医保次均费用包含自费项目（患者自付部分计入分母）",
+        "calculation_method": "医保基金支付总额 / 基金支付病例数（含自费）",
+        "data_source": "医保结算数据",
+        "time_range": "自然月",
+        "inclusion_criteria": [
+          "所有医保结算病例",
+          "含甲类、乙类、自费项目",
+          "含患者自付部分"
+        ],
+        "exclusion_criteria": [
+          "工伤保险病例",
+          "生育保险病例",
+          "离休干部病例"
+        ]
+      },
+      "medical_record_definition": {
+        "description": "病案次均费用仅统计医保范围内费用（自费项目单列）",
+        "calculation_method": "住院总费用 - 自费费用 / 出院患者数",
+        "data_source": "病案首页住院费用明细",
+        "time_range": "自然月",
+        "inclusion_criteria": [
+          "所有出院患者费用",
+          "仅统计医保目录范围内",
+          "自费项目单独列示"
+        ],
+        "exclusion_criteria": [
+          "完全自费患者",
+          "非医保患者"
+        ]
+      },
+      "difference_points": [
+        {
+          "field": "费用口径",
+          "insurance_value": "含自费项目，总费用参与计算",
+          "record_value": "仅医保范围内费用，自费单列",
+          "description": "医保统计总消费，病案统计医保内消费"
+        },
+        {
+          "field": "分母范围",
+          "insurance_value": "基金支付病例（含自费部分）",
+          "record_value": "仅医保患者（排除完全自费）",
+          "description": "分母不同导致结果差异"
+        }
+      ],
+      "formulas": {
+        "insurance_formula": "医保基金支付总额 / 基金支付病例数",
+        "record_formula": "(住院总费用 - 自费费用) / 出院患者数"
+      },
+      "policy_reference": "《医保基金结算清单》、国家公立医院绩效考核指标"
+    },
+    {
+      "name": "床位使用率",
+      "medical_insurance_definition": {
+        "description": "医保床位使用率按实际占用床日统计（含挂床、空床）",
+        "calculation_method": "实际占用总床日数 / 实际开放床日数 × 100%",
+        "data_source": "医保定点机构服务行为数据",
+        "time_range": "自然月",
+        "inclusion_criteria": [
+          "所有实际占用的床日（含挂床）",
+          "当天占用即计入",
+          "含离院当天"
+        ],
+        "exclusion_criteria": [
+          "医院临时加床（未申报）",
+          "轮休床位"
+        ]
+      },
+      "medical_record_definition": {
+        "description": "病案床位使用率按出院人数统计（更关注实际出院周转）",
+        "calculation_method": "出院患者人数 × 平均住院日 / 实际开放床日数 × 100%",
+        "data_source": "病案首页",
+        "time_range": "自然月",
+        "inclusion_criteria": [
+          "当月所有出院患者",
+          "按平均住院日折算",
+          "含死亡患者"
+        ],
+        "exclusion_criteria": [
+          "挂床患者（不计入出院）",
+          "当天入院当天出院（不足24小时）"
+        ]
+      },
+      "difference_points": [
+        {
+          "field": "统计单位",
+          "insurance_value": "床日（一天算一床日）",
+          "record_value": "出院人数（按平均住院日折算）",
+          "description": "前者按实际占用，后者按出院周转"
+        },
+        {
+          "field": "挂床处理",
+          "insurance_value": "挂床计入占用床日",
+          "record_value": "挂床不计入出院人数",
+          "description": "挂床患者导致医保口径偏高"
+        }
+      ],
+      "formulas": {
+        "insurance_formula": "实际占用床日数 / 实际开放床日数 × 100%",
+        "record_formula": "出院人数 × 平均住院日 / 实际开放床日数 × 100%"
+      },
+      "policy_reference": "《医院财务制度》、国家公立医院绩效考核指标"
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "effective_date": "2026-01-01",
+    "last_updated": "2026-05-18",
+    "department": "医保办/病案室",
+    "description": "医保与病案指标口径差异定义库 - 包含6个核心指标的口径定义、差异点和政策依据"
+  }
+}

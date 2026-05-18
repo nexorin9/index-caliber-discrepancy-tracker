@@ -1,0 +1,27 @@
+# index-caliber-discrepancy-tracker docker-compose.yml
+# 病案首页指标口径差异台账 - 容器编排
+
+version: '3.8'
+
+services:
+  app:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+      - ./logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DATA_DIR=/app/data
+      - OUTPUT_DIR=/app/output
+      - LOG_LEVEL=INFO
+    ports:
+      - "8000:8000"
+    command: python main.py --help
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "from src.caliber_loader import CaliberLibrary; CaliberLibrary().load()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s

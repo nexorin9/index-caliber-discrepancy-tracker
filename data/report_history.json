@@ -1,0 +1,852 @@
+{
+  "version": "1.0",
+  "description": "报告历史记录 - 存储每次生成的报告元数据",
+  "records": [
+    {
+      "id": "9b25847a",
+      "timestamp": "2026-05-18T09:16:03.186981",
+      "report_type": "html",
+      "indicator_count": 6,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmp6m26nyb_\\e2e_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "端到端验收测试报告"
+      },
+      "summary": {
+        "total": 6,
+        "major": 0,
+        "general": 0,
+        "minor": 6,
+        "major_ratio": 0.0,
+        "general_ratio": 0.0,
+        "minor_ratio": 100.0
+      }
+    },
+    {
+      "id": "b5516691",
+      "timestamp": "2026-05-18T09:16:03.132447",
+      "report_type": "html",
+      "indicator_count": 3,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpga4inwsz\\multi_indicator_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "多指标验收测试报告"
+      },
+      "summary": {
+        "total": 3,
+        "major": 0,
+        "general": 0,
+        "minor": 3
+      }
+    },
+    {
+      "id": "6b164e58",
+      "timestamp": "2026-05-18T09:16:03.100532",
+      "report_type": "html",
+      "indicator_count": 6,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmp2x3534xc\\acceptance_test_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账 - 验收测试报告"
+      },
+      "summary": {
+        "total": 6,
+        "major": 0,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 0,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "319afb78",
+      "timestamp": "2026-05-18T09:14:45.328966",
+      "report_type": "html",
+      "indicator_count": 2,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpl7zbo32g\\multi_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "测试报告"
+      },
+      "summary": {
+        "total": 2,
+        "major": 1,
+        "general": 1,
+        "minor": 0
+      }
+    },
+    {
+      "id": "aa40146c",
+      "timestamp": "2026-05-18T09:14:45.315081",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpkzzlqb5v\\report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "97faa67e",
+      "timestamp": "2026-05-18T09:14:45.281266",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpb7giocq9\\subdir\\nested\\report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "19e9d4db",
+      "timestamp": "2026-05-18T09:14:45.265118",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpt7meh_hl\\test_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "06e3fc22",
+      "timestamp": "2026-05-18T09:14:31.421341",
+      "report_type": "html",
+      "indicator_count": 2,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpzk9mj4kn\\multi_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "测试报告"
+      },
+      "summary": {
+        "total": 2,
+        "major": 1,
+        "general": 1,
+        "minor": 0
+      }
+    },
+    {
+      "id": "e363a458",
+      "timestamp": "2026-05-18T09:14:31.405363",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpngdfu430\\report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "b373a9c7",
+      "timestamp": "2026-05-18T09:14:31.373217",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpprk_q24t\\subdir\\nested\\report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "2094f8b6",
+      "timestamp": "2026-05-18T09:14:31.357122",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpz0eoqzjc\\test_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "62eb7838",
+      "timestamp": "2026-05-18T09:14:14.244069",
+      "report_type": "html",
+      "indicator_count": 6,
+      "output_path": "output/test_review.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 6,
+        "major": 4,
+        "general": 2,
+        "minor": 0,
+        "major_ratio": "67",
+        "general_ratio": "33",
+        "minor_ratio": "0"
+      }
+    },
+    {
+      "id": "04df71d5",
+      "timestamp": "2026-05-18T09:08:04.505850",
+      "report_type": "html",
+      "indicator_count": 6,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmp70bpt_m1\\e2e_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "端到端验收测试报告"
+      },
+      "summary": {
+        "total": 6,
+        "major": 0,
+        "general": 0,
+        "minor": 6,
+        "major_ratio": 0.0,
+        "general_ratio": 0.0,
+        "minor_ratio": 100.0
+      }
+    },
+    {
+      "id": "8a239f98",
+      "timestamp": "2026-05-18T09:08:04.459495",
+      "report_type": "html",
+      "indicator_count": 3,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpyloo9b6r\\multi_indicator_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "多指标验收测试报告"
+      },
+      "summary": {
+        "total": 3,
+        "major": 0,
+        "general": 0,
+        "minor": 3
+      }
+    },
+    {
+      "id": "8248f082",
+      "timestamp": "2026-05-18T09:08:04.441831",
+      "report_type": "html",
+      "indicator_count": 6,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpixdh4h0a\\acceptance_test_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账 - 验收测试报告"
+      },
+      "summary": {
+        "total": 6,
+        "major": 0,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 0,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "3624f543",
+      "timestamp": "2026-05-18T09:07:36.896208",
+      "report_type": "html",
+      "indicator_count": 2,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpcp2mss0w\\multi_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "测试报告"
+      },
+      "summary": {
+        "total": 2,
+        "major": 1,
+        "general": 1,
+        "minor": 0
+      }
+    },
+    {
+      "id": "b607e871",
+      "timestamp": "2026-05-18T09:07:36.880176",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpolyx7e4q\\report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "f9692a97",
+      "timestamp": "2026-05-18T09:07:36.847973",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpzfxgedgn\\subdir\\nested\\report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "16b7d3d6",
+      "timestamp": "2026-05-18T09:07:36.832010",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpq8pdcs3b\\test_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "5272e6a4",
+      "timestamp": "2026-05-18T09:06:26.399958",
+      "report_type": "html",
+      "indicator_count": 6,
+      "output_path": "data/sample/example_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 6,
+        "major": 4,
+        "general": 2,
+        "minor": 0,
+        "major_ratio": "67",
+        "general_ratio": "33",
+        "minor_ratio": "0"
+      }
+    },
+    {
+      "id": "38b610bb",
+      "timestamp": "2026-05-18T09:04:35.871832",
+      "report_type": "html",
+      "indicator_count": 2,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpt3r81k3t\\multi_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "测试报告"
+      },
+      "summary": {
+        "total": 2,
+        "major": 1,
+        "general": 1,
+        "minor": 0
+      }
+    },
+    {
+      "id": "f9e6ad00",
+      "timestamp": "2026-05-18T09:04:35.855987",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmp4zdpgrg5\\report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "41f38eb9",
+      "timestamp": "2026-05-18T09:04:35.824438",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpoe4slm_a\\subdir\\nested\\report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "ed8a74c5",
+      "timestamp": "2026-05-18T09:04:35.808680",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmp5st7sfiy\\test_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "f5d6c4a1",
+      "timestamp": "2026-05-18T08:56:21.131775",
+      "report_type": "html",
+      "indicator_count": 2,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpf0rdu6kl\\multi_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "测试报告"
+      },
+      "summary": {
+        "total": 2,
+        "major": 1,
+        "general": 1,
+        "minor": 0
+      }
+    },
+    {
+      "id": "25efd117",
+      "timestamp": "2026-05-18T08:56:21.107686",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpognnzgo1\\report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "7bb6981d",
+      "timestamp": "2026-05-18T08:56:21.075835",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpkrfswfa3\\subdir\\nested\\report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "7ce676e4",
+      "timestamp": "2026-05-18T08:56:21.062239",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmp4aycdo0h\\test_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "827fd304",
+      "timestamp": "2026-05-18T08:56:02.688384",
+      "report_type": "html",
+      "indicator_count": 6,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmp9gnjztfu\\e2e_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "端到端验收测试报告"
+      },
+      "summary": {
+        "total": 6,
+        "major": 0,
+        "general": 0,
+        "minor": 6,
+        "major_ratio": 0.0,
+        "general_ratio": 0.0,
+        "minor_ratio": 100.0
+      }
+    },
+    {
+      "id": "0c0a53cb",
+      "timestamp": "2026-05-18T08:56:02.634126",
+      "report_type": "html",
+      "indicator_count": 3,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpjcz54uye\\multi_indicator_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "多指标验收测试报告"
+      },
+      "summary": {
+        "total": 3,
+        "major": 0,
+        "general": 0,
+        "minor": 3
+      }
+    },
+    {
+      "id": "0b8af123",
+      "timestamp": "2026-05-18T08:56:02.618085",
+      "report_type": "html",
+      "indicator_count": 6,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpoaiiaqh6\\acceptance_test_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账 - 验收测试报告"
+      },
+      "summary": {
+        "total": 6,
+        "major": 0,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 0,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "7655677d",
+      "timestamp": "2026-05-18T08:55:25.178464",
+      "report_type": "html",
+      "indicator_count": 6,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmplg00gl8l\\e2e_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "端到端验收测试报告"
+      },
+      "summary": {
+        "total": 6,
+        "major": 0,
+        "general": 0,
+        "minor": 6,
+        "major_ratio": 0.0,
+        "general_ratio": 0.0,
+        "minor_ratio": 100.0
+      }
+    },
+    {
+      "id": "aa05cc4b",
+      "timestamp": "2026-05-18T08:55:25.146724",
+      "report_type": "html",
+      "indicator_count": 3,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmp3c6kqu_r\\multi_indicator_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "多指标验收测试报告"
+      },
+      "summary": {
+        "total": 3,
+        "major": 0,
+        "general": 0,
+        "minor": 3
+      }
+    },
+    {
+      "id": "b5b6bb0e",
+      "timestamp": "2026-05-18T08:55:25.114724",
+      "report_type": "html",
+      "indicator_count": 6,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpkrjkiq50\\acceptance_test_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账 - 验收测试报告"
+      },
+      "summary": {
+        "total": 6,
+        "major": 0,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 0,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "d2d50a7a",
+      "timestamp": "2026-05-18T08:49:09.994757",
+      "report_type": "html",
+      "indicator_count": 2,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpwx88r9so\\multi_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "测试报告"
+      },
+      "summary": {
+        "total": 2,
+        "major": 1,
+        "general": 1,
+        "minor": 0
+      }
+    },
+    {
+      "id": "c3ab9282",
+      "timestamp": "2026-05-18T08:49:09.978795",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmp684br6pt\\report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "032230c9",
+      "timestamp": "2026-05-18T08:49:09.963597",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpenuvaaja\\subdir\\nested\\report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "ebe8e128",
+      "timestamp": "2026-05-18T08:49:09.946631",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmp71kzq6w_\\test_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "4df959a2",
+      "timestamp": "2026-05-18T08:48:02.368554",
+      "report_type": "html",
+      "indicator_count": 2,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmprx6mix06\\multi_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "测试报告"
+      },
+      "summary": {
+        "total": 2,
+        "major": 1,
+        "general": 1,
+        "minor": 0
+      }
+    },
+    {
+      "id": "a3625a70",
+      "timestamp": "2026-05-18T08:48:02.352463",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmp_nqlmcla\\report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "3511fe49",
+      "timestamp": "2026-05-18T08:48:02.320814",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpnmxkt1hs\\subdir\\nested\\report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "3f8ebef8",
+      "timestamp": "2026-05-18T08:48:02.304697",
+      "report_type": "html",
+      "indicator_count": 1,
+      "output_path": "C:\\Users\\i5\\AppData\\Local\\Temp\\tmpb4_683hn\\test_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 1,
+        "major": 1,
+        "general": 0,
+        "minor": 0,
+        "major_ratio": 100,
+        "general_ratio": 0,
+        "minor_ratio": 0
+      }
+    },
+    {
+      "id": "b297f910",
+      "timestamp": "2026-05-18T08:47:38.264046",
+      "report_type": "html",
+      "indicator_count": 6,
+      "output_path": "output/test_report.html",
+      "format": "html",
+      "parameters": {
+        "title": "病案首页指标口径差异台账"
+      },
+      "summary": {
+        "total": 6,
+        "major": 4,
+        "general": 2,
+        "minor": 0,
+        "major_ratio": "67",
+        "general_ratio": "33",
+        "minor_ratio": "0"
+      }
+    }
+  ],
+  "schema": {
+    "id": "记录唯一标识符（UUID）",
+    "timestamp": "生成时间（ISO 8601格式）",
+    "report_type": "报告类型（html/cli/export）",
+    "indicator_count": "处理的指标数量",
+    "output_path": "输出文件路径",
+    "format": "输出格式（html/txt/json/csv/md）",
+    "parameters": {
+      "selected_indicators": "选择的指标列表（空表示全部）",
+      "use_cache": "是否使用缓存",
+      "config_path": "使用的配置文件路径"
+    },
+    "summary": {
+      "total": "指标总数",
+      "major": "重大差异数",
+      "general": "一般差异数",
+      "minor": "轻微差异数"
+    }
+  }
+}

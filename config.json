@@ -1,0 +1,17 @@
+{
+  "data_dir": "data",
+  "output_dir": "output",
+  "thresholds": {
+    "major": 0.3,
+    "general": 0.15
+  },
+  "log_level": "INFO",
+  "cache_enabled": true,
+  "export_formats": [
+    "txt",
+    "json",
+    "csv",
+    "md"
+  ],
+  "html_template": "templates/report_template.html"
+}
